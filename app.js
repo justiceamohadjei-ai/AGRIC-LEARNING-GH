@@ -14,16 +14,31 @@ dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close()});
 const search=document.getElementById('topicSearch');
 search.addEventListener('input',()=>{const q=search.value.toLowerCase().trim();let visible=0;document.querySelectorAll('.topic-card').forEach(card=>{const show=card.dataset.topic.includes(q)||card.innerText.toLowerCase().includes(q);card.hidden=!show;if(show)visible++});document.getElementById('noResults').hidden=visible!==0});
 document.getElementById('quizOptions').addEventListener('click',e=>{const btn=e.target.closest('button');if(!btn)return;const correct=btn.dataset.answer==='b';document.querySelectorAll('#quizOptions button').forEach(b=>{b.disabled=true;if(b.dataset.answer==='b')b.classList.add('correct')});if(!correct)btn.classList.add('incorrect');document.getElementById('quizFeedback').textContent=correct?'Correct! Organic matter and mineral particles contribute nutrients to the soil.':'Not quite. The correct answer is B: organic matter and minerals. They contribute nutrients to the soil.'});
-const answers=[
-{keys:['soil','what is soil','soil meaning'],text:'Soil is the upper layer of the Earth where plants grow. It contains mineral particles, organic matter, water, air and living organisms. It anchors roots and supplies plants with water and nutrients.'},
-{keys:['types of farming','farming'],text:'Some common farming systems include arable farming (growing crops), pastoral farming (rearing livestock), mixed farming (crops and animals together), subsistence farming and commercial farming.'},
-{keys:['livestock','animal'],text:'Livestock are domesticated animals kept on farms for products or services. Examples include cattle, sheep, goats, pigs and poultry. They need suitable feed, clean water, housing and good health care.'},
-{keys:['crop production','crops'],text:'Crop production is the growing of plants for useful products. Main activities include land preparation, planting, weed and pest management, watering, harvesting and storage.'},
-{keys:['farm tools','tools'],text:'Examples of farm tools are the cutlass for cutting weeds, the hoe for loosening soil and making ridges, and the rake for gathering debris or levelling soil.'},
-{keys:['fertilizer','fertiliser'],text:'Fertilizers are materials added to soil or plants to supply nutrients and support plant growth. Organic examples include compost and manure; inorganic fertilizers are manufactured mineral nutrient products.'}
-];
 function addMessage(text,who){const el=document.createElement('div');el.className='chat-message '+who;el.textContent=text;const body=document.getElementById('chatBody');body.appendChild(el);body.scrollTop=body.scrollHeight}
-function askTutor(question){addMessage(question,'user');const q=question.toLowerCase();const match=answers.find(a=>a.keys.some(k=>q.includes(k)));const response=match?match.text:'That is a good Agricultural Science question. I can currently answer introductory questions about soil, crop production, livestock, farm tools and fertilizers. The full AI tutor will be connected when the Nuance Labs API is configured. Try asking about one of those topics.';setTimeout(()=>addMessage(response,'bot'),250)}
+async function askTutor(question){
+  addMessage(question,'user');
+  const sendButton=document.querySelector('#chatForm button[type="submit"]');
+  if(sendButton)sendButton.disabled=true;
+  const waiting=document.createElement('div');
+  waiting.className='chat-message bot';
+  waiting.textContent='AGRIC AI is thinking...';
+  waiting.setAttribute('aria-live','polite');
+  const body=document.getElementById('chatBody');
+  body.appendChild(waiting);
+  body.scrollTop=body.scrollHeight;
+  try{
+    const response=await fetch('/api/ask',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({question})});
+    const data=await response.json();
+    waiting.remove();
+    if(!response.ok)throw new Error(data.error||'The tutor could not respond.');
+    addMessage(data.answer,'bot');
+  }catch(error){
+    waiting.remove();
+    addMessage(error.message||'Unable to reach AGRIC AI. Please try again.','bot');
+  }finally{
+    if(sendButton)sendButton.disabled=false;
+  }
+}
 document.getElementById('chatForm').addEventListener('submit',e=>{e.preventDefault();const input=document.getElementById('chatInput');const q=input.value.trim();if(!q)return;askTutor(q);input.value=''});
 document.querySelectorAll('.suggestion').forEach(btn=>btn.addEventListener('click',()=>askTutor(btn.textContent)));
 document.getElementById('menuToggle').addEventListener('click',()=>{const nav=document.getElementById('mainNav');const open=nav.classList.toggle('open');document.getElementById('menuToggle').setAttribute('aria-expanded',String(open))});

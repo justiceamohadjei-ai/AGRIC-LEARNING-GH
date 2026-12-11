@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#123d2b">
+  <meta name="description" content="AGRIC LEARNING-GH helps Ghana SHS students learn Agricultural Science with clear notes, practical lessons and quizzes.">
+  <title>AGRIC LEARNING-GH | Learn Agriculture with confidence</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="AGRIC LEARNING-GH home"><span class="brand-mark">A</span><span>AGRIC <b>LEARNING-GH</b><small>GROW KNOWLEDGE. GROW GHANA.</small></span></a>
+    <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+    <nav id="mainNav">
+      <a href="#courses">Courses</a><a href="#notes">Study notes</a><a href="#practice">Practice</a><a href="#assistant">AI tutor</a>
+      <a class="nav-cta" href="#courses">Start learning <span>↗</span></a>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-copy">
+        <div class="eyebrow"><span></span> MADE FOR GHANA SHS STUDENTS</div>
+        <h1>Understand agriculture.<br><em>Shape the future.</em></h1>
+        <p class="hero-text">Your friendly learning space for Agricultural Science — with simple explanations, practical knowledge and quizzes to help you prepare with confidence.</p>
+        <div class="hero-actions"><a class="button primary" href="#courses">Explore lessons <span>→</span></a><a class="text-link" href="#assistant">Meet your AI tutor <span>↗</span></a></div>
+        <div class="hero-proof"><div class="proof-icon">✓</div><span>Clear notes · Practical learning · SHS focused</span></div>
+      </div>
+      <div class="hero-art" aria-label="Illustration of a growing plant">
+        <div class="sun"></div><div class="art-label label-top">LEARN TODAY</div>
+        <div class="plant-pot"><div class="stem"></div><div class="leaf leaf-one"></div><div class="leaf leaf-two"></div><div class="leaf leaf-three"></div><div class="pot"></div></div>
+        <div class="art-card"><span class="mini-icon">✳</span><span><b>Knowledge takes root.</b><small>One lesson at a time.</small></span></div>
+        <div class="art-label label-bottom">GROW WITH AGRIC</div>
+      </div>
+    </section>
+
+    <section class="stats" aria-label="Learning areas">
+      <div><b>SHS 1–3</b><span>Learning levels</span></div><div><b>01</b><span>Step-by-step lessons</span></div><div><b>Anytime</b><span>Learn at your pace</span></div><div><b>GH 🇬🇭</b><span>Made for Ghana</span></div>
+    </section>
+
+    <section class="section" id="courses">
+      <div class="section-heading"><div><div class="eyebrow">YOUR LEARNING PATH</div><h2>Choose your class</h2><p>Start from your current level and build strong foundations.</p></div><span class="section-note">AGRICULTURAL SCIENCE</span></div>
+      <div class="class-grid">
+        <a class="class-card" href="#notes" data-level="SHS 1"><span class="class-number">01</span><span class="class-tag">FOUNDATION</span><h3>SHS 1</h3><p>Discover the basics of agriculture, soil, crops and farm tools.</p><span class="card-arrow">Explore lessons ↗</span></a>
+        <a class="class-card featured" href="#notes" data-level="SHS 2"><span class="class-number">02</span><span class="class-tag">BUILD YOUR SKILLS</span><h3>SHS 2</h3><p>Deepen your knowledge of crop production, livestock and farm management.</p><span class="card-arrow">Explore lessons ↗</span></a>
+        <a class="class-card" href="#notes" data-level="SHS 3"><span class="class-number">03</span><span class="class-tag">EXAM PREPARATION</span><h3>SHS 3</h3><p>Revise key topics, practise questions and prepare for your examinations.</p><span class="card-arrow">Explore lessons ↗</span></a>
+      </div>
+    </section>
+
+    <section class="section notes-section" id="notes">
+      <div class="section-heading"><div><div class="eyebrow">STUDY LIBRARY</div><h2>Explore study notes</h2><p>Search a topic and open a short introductory lesson.</p></div></div>
+      <div class="search-wrap"><span>⌕</span><input id="topicSearch" type="search" placeholder="Search topics, e.g. soil, crop production..." aria-label="Search study topics"><kbd>SEARCH</kbd></div>
+      <div class="topic-grid" id="topicGrid">
+        <article class="topic-card" data-topic="soil science soil types fertility"><div class="topic-icon earth">◉</div><span class="topic-meta">SOIL SCIENCE</span><h3>Introduction to Soil</h3><p>Learn what soil is, how it forms and why it matters to farming.</p><button class="topic-open" data-lesson="soil">Read lesson <span>→</span></button></article>
+        <article class="topic-card" data-topic="crop production planting seeds"><div class="topic-icon crop">♧</div><span class="topic-meta">CROP PRODUCTION</span><h3>Crop Production Basics</h3><p>Understand the main stages involved in growing healthy crops.</p><button class="topic-open" data-lesson="crops">Read lesson <span>→</span></button></article>
+        <article class="topic-card" data-topic="livestock animal husbandry"><div class="topic-icon animal">♙</div><span class="topic-meta">ANIMAL PRODUCTION</span><h3>Introduction to Livestock</h3><p>Explore farm animals and the basic principles of their care.</p><button class="topic-open" data-lesson="livestock">Read lesson <span>→</span></button></article>
+        <article class="topic-card" data-topic="farm tools equipment safety"><div class="topic-icon tools">⚒</div><span class="topic-meta">FARM PRACTICE</span><h3>Farm Tools and Equipment</h3><p>Identify common farm tools and understand their uses and care.</p><button class="topic-open" data-lesson="tools">Read lesson <span>→</span></button></article>
+        <article class="topic-card" data-topic="agricultural economics farm management"><div class="topic-icon economy">↗</div><span class="topic-meta">FARM MANAGEMENT</span><h3>Farm Records</h3><p>See how records help farmers plan and make decisions.</p><button class="topic-open" data-lesson="records">Read lesson <span>→</span></button></article>
+        <article class="topic-card" data-topic="pests diseases crop protection"><div class="topic-icon protect">✳</div><span class="topic-meta">CROP PROTECTION</span><h3>Pests and Diseases</h3><p>Learn the difference between pests and diseases affecting crops.</p><button class="topic-open" data-lesson="pests">Read lesson <span>→</span></button></article>
+      </div>
+      <p class="no-results" id="noResults" hidden>No topics found. Try another search.</p>
+    </section>
+
+    <section class="practice-band" id="practice"><div><div class="eyebrow light">CHECK YOUR UNDERSTANDING</div><h2>Learning sticks when<br>you put it into practice.</h2><p>Try a quick Agricultural Science question and see how you do.</p></div><div class="quiz-box"><div class="quiz-count">QUICK QUIZ <span>01 / 01</span></div><h3>Which soil component is mainly responsible for supplying nutrients to plants?</h3><div class="quiz-options" id="quizOptions"><button data-answer="a">A. Soil air</button><button data-answer="b">B. Organic matter and minerals</button><button data-answer="c">C. Soil water only</button></div><p class="quiz-feedback" id="quizFeedback" aria-live="polite">Choose an answer to check your understanding.</p></div></section>
+
+    <section class="assistant-section" id="assistant">
+      <div class="assistant-intro"><div class="eyebrow">YOUR STUDY COMPANION</div><h2>Meet your<br><em>Agric AI tutor.</em></h2><p>Ask a question about Agricultural Science and get a clear, student-friendly explanation. The live Nuance Labs connection and your personal assistant photo can be added after the API setup.</p><div class="assistant-status"><span></span> Learning assistant preview</div></div>
+      <div class="chat-card"><div class="chat-head"><div class="avatar">AG</div><div><b>AGRIC AI</b><small>Agricultural Science tutor</small></div><span class="online-dot"></span></div><div class="chat-body" id="chatBody"><div class="chat-message bot">Hello! I'm your AGRIC AI study companion. Ask me a question about Agricultural Science. 🌱</div></div><div class="suggestions"><button class="suggestion">What is soil?</button><button class="suggestion">Types of farming</button><button class="suggestion">What is livestock?</button></div><form id="chatForm" class="chat-input"><input id="chatInput" placeholder="Ask an agriculture question..." autocomplete="off" aria-label="Ask AGRIC AI"><button aria-label="Send message" type="submit">↑</button></form><p class="chat-disclaimer">Preview mode · AI API connection not yet configured</p></div>
+    </section>
+
+    <section class="closing"><div class="closing-mark">A</div><h2>Growing the next generation<br>of agricultural thinkers.</h2><p>Learn with purpose. Grow with knowledge.</p><a class="button light-button" href="#courses">Start learning <span>→</span></a></section>
+  </main>
+  <footer><a class="brand footer-brand" href="#"><span class="brand-mark">A</span><span>AGRIC <b>LEARNING-GH</b><small>GROW KNOWLEDGE. GROW GHANA.</small></span></a><span>© <span id="year"></span> AGRIC LEARNING-GH. Built for learners in Ghana.</span><a href="#mainNav">Back to top ↑</a></footer>
+
+  <dialog id="lessonDialog" class="lesson-dialog"><button class="dialog-close" id="dialogClose" aria-label="Close lesson">×</button><div class="eyebrow">STUDY NOTE</div><h2 id="lessonTitle">Lesson</h2><div id="lessonContent"></div><button class="button primary" id="lessonDone">Got it</button></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
